@@ -1,0 +1,20 @@
+networks:
+  sportstracker:
+services:
+  postgres:
+    container_name: sports-db # Add this line to set a custom name
+    image: postgres:latest
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: sportstracker-db
+    ports:
+      - "5431:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    networks:
+      - sportstracker
+volumes:
+  postgres_data:

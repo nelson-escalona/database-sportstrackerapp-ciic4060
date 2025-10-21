@@ -1,0 +1,19 @@
+# Web framework for REST API
+Flask
+flask-cors
+
+# PostgreSQL adapter
+psycopg2-binary~=2.9.9
+
+# Data processing
+pandas>=2.1.0
+numpy>=1.27.0  
+
+# Environment variables
+python-dotenv~=1.0.0
+
+gunicorn
+
+bcrypt
+
+flasgger
